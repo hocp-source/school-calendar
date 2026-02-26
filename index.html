@@ -89,8 +89,8 @@
                 <div class="day-cell"><div class="date-num">15</div></div>
                 <div class="day-cell"><div class="date-num">16</div><div class="construction-event">電力工程</div><div class="event-text">小六呈分試</div></div>
                 <div class="day-cell"><div class="date-num">17</div><div class="construction-event">電力工程</div><div class="event-text">小六呈分試</div></div>
-                <div class="day-cell"><div class="date-num">18</div><div class="construction-event">電力工程<br>傢私覆尺<br>清潔</div></div>
-                <div class="day-cell"><div class="date-num">19</div><div class="construction-event">清潔</div><div class="event-text">西安交流團</div></div>
+                <div class="day-cell"><div class="date-num">18</div><div class="construction-event">電力工程<br>傢私覆尺</div></div>
+                <div class="day-cell"><div class="date-num">19</div><div class="event-text">西安交流團</div></div>
                 <div class="day-cell"><div class="date-num">20</div><div class="event-text">西安交流團</div></div>
                 <div class="day-cell"><div class="date-num">21</div><div class="construction-event">弱電工程</div><div class="event-text">西安交流團</div></div>
                 
@@ -133,9 +133,9 @@
                 <div class="day-cell"><div class="date-num">15</div><div class="construction-event">地台</div><div class="event-text">小六選校會</div></div>
                 <div class="day-cell"><div class="date-num">16</div><div class="construction-event">地台</div><div class="event-text">P.4生涯營</div></div>
                 <div class="day-cell"><div class="date-num">17</div><div class="construction-event">地台</div><div class="event-text">P.4生涯營</div></div>
-                <div class="day-cell"><div class="date-num">18</div><div class="construction-event">地台</div></div>
+                <div class="day-cell"><div class="date-num">18</div><div class="construction-event">地台<br>清潔</div></div>
                 
-                <div class="day-cell"><div class="date-num">19</div></div>
+                <div class="day-cell"><div class="date-num">19</div><div class="construction-event">清潔</div></div>
                 <div class="day-cell"><div class="date-num">20</div><div class="construction-event">天花</div></div>
                 <div class="day-cell"><div class="date-num">21</div><div class="construction-event">天花</div></div>
                 <div class="day-cell"><div class="date-num">22</div><div class="construction-event">天花</div></div>
@@ -287,7 +287,8 @@
         document.querySelectorAll('.day-cell:not(.empty)').forEach(cell => {
             let monthId = cell.closest('.month-container').id;
             let dayNum = cell.querySelector('.date-num').innerText;
-            let storageKey = 'school_event_v4_' + monthId + '_' + dayNum;
+            // 更新 Storage Key 以防讀到舊的錯誤快取
+            let storageKey = 'school_event_v5_' + monthId + '_' + dayNum;
             
             let existingCustom = cell.querySelector('.custom-event');
             if (existingCustom) existingCustom.remove();
