@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>靈愛小學 詳細校曆表</title>
+<style>
+    :root { --app-bg: #ffffff; --header-bg: #4A90E2; --text-main: #333; --holiday: #E74C3C; --half-day: #3498DB; --custom: #8E44AD; --border: #eee; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f2f5; margin: 0; padding: 0; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+    .app-container { width: 100%; max-width: 480px; background: var(--app-bg); box-shadow: 0 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; height: 100%; }
+    
+    .app-header { background: var(--header-bg); color: white; padding: 15px; text-align: center; font-size: 1.1rem; font-weight: bold; z-index: 10; }
+    
+    .top-nav { background: white; display: flex; justify-content: space-around; padding: 10px 5px; border-bottom: 1px solid var(--border); z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .nav-btn { background: transparent; border: none; color: #888; font-size: 0.95rem; font-weight: bold; padding: 6px 14px; border-radius: 15px; cursor: pointer; transition: 0.2s; }
+    .nav-btn.active { color: white; background: var(--header-bg); }
+
+    .legend { display: flex; justify-content: center; gap: 10px; padding: 8px; background: #fdfdfd; border-bottom: 1px solid var(--border); font-size: 0.75rem; flex-wrap: wrap; }
+    .legend span.red { color: var(--holiday); font-weight: bold; }
+    .legend span.blue { color: var(--half-day); font-weight: bold; }
+    .legend span.purple { color: var(--custom); font-weight: bold; }
+    
+    .content-area { flex-grow: 1; overflow-y: auto; padding: 8px; padding-bottom: 20px; }
+    .month-container { display: none; }
+    .month-container.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .month-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; text-align: center; color: var(--header-bg); }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .day-header { font-size: 0.75rem; color: #888; font-weight: bold; padding-bottom: 5px; }
+    
+    /* 加大了 min-height 讓長文字有足夠空間顯示 */
+    .day-cell { background: #fafafa; border-radius: 6px; padding: 4px 1px; min-height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border: 1px solid var(--border); position: relative; }
+    .day-cell:not(.empty) { cursor: pointer; transition: background 0.2s; }
+    .day-cell:not(.empty):active { background: #eef2f5; }
+    .day-cell.empty { background: transparent; border: none; }
+    
+    .date-num { font-size: 0.95rem; font-weight: bold; margin-bottom: 3px; color: var(--text-main); pointer-events: none; }
+    
+    /* 文字縮小並靠左對齊，稍微調整行距讓長字句更容易閱讀 */
+    .event-text { font-size: 0.55rem; line-height: 1.25; word-break: break-word; padding: 0 3px; width: 100%; box-sizing: border-box; text-align: left; pointer-events: none; }
+    
+    .holiday .date-num, .holiday .event-text { color: var(--holiday); font-weight: bold; text-align: center; }
+    .half-day .date-num, .half-day .event-text { color: var(--half-day); font-weight: bold; text-align: center; }
+    .custom-event { color: var(--custom); font-size: 0.55rem; font-weight: bold; margin-top: 2px; background: #F4ECF7; border-radius: 3px; padding: 2px; width: 90%; text-align: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="app-container">
+    <div class="app-header">2026 校曆表 (詳細版)</div>
+    
+    <div class="top-nav">
+        <button class="nav-btn active" onclick="switchTab(3, this)">3月</button>
+        <button class="nav-btn" onclick="switchTab(4, this)">4月</button>
+        <button class="nav-btn" onclick="switchTab(5, this)">5月</button>
+        <button class="nav-btn" onclick="switchTab(6, this)">6月</button>
+        <button class="nav-btn" onclick="switchTab(7, this)">7月</button>
+    </div>
+
+    <div class="legend">
+        <span class="red">🔴 假期停課</span><span class="blue">🔵 半天上課</span><span class="purple">✏️ 點格子加記事</span>
+    </div>
+    
+    <div class="content-area">
+        <div id="m3" class="month-container active">
+            <div class="month-title">📅 3月</div>
+            <div class="calendar-grid">
+                <div class="day-header">日</div><div class="day-header">一</div><div class="day-header">二</div><div class="day-header">三</div><div class="day-header">四</div><div class="day-header">五</div><div class="day-header">六</div>
+                <div class="day-cell"><div class="date-num">1</div></div>
+                <div class="day-cell"><div class="date-num">2</div></div>
+                <div class="day-cell"><div class="date-num">3</div><div class="event-text">遞交跨網派位申請(最後一批)</div></div>
+                <div class="day-cell"><div class="date-num">4</div></div>
+                <div class="day-cell"><div class="date-num">5</div><div class="event-text">上學期頒獎</div></div>
+                <div class="day-cell holiday"><div class="date-num">6</div><div class="event-text">聯校教師發展日<br>(停課)</div></div>
+                <div class="day-cell"><div class="date-num">7</div><div class="event-text">P.1-5 親子家長日<br>(派成績)</div></div>
+                
+                <div class="day-cell"><div class="date-num">8</div></div>
+                <div class="day-cell"><div class="date-num">9</div></div>
+                <div class="day-cell"><div class="date-num">10</div></div>
+                <div class="day-cell"><div class="date-num">11</div><div class="event-text">小六呈分試</div></div>
+                <div class="day-cell"><div class="date-num">12</div><div class="event-text">小六呈分試</div></div>
+                <div class="day-cell"><div class="date-num">13</div><div class="event-text">全港小學區際田徑</div></div>
+                <div class="day-cell"><div class="date-num">14</div></div>
+                
+                <div class="day-cell"><div class="date-num">15</div></div>
+                <div class="day-cell"><div class="date-num">16</div><div class="event-text">小六呈分試</div></div>
+                <div class="day-cell"><div class="date-num">17</div><div class="event-text">小六呈分試</div></div>
+                <div class="day-cell"><div class="date-num">18</div></div>
+                <div class="day-cell"><div class="date-num">19</div><div class="event-text">西安四天交流團</div></div>
+                <div class="day-cell"><div class="date-num">20</div><div class="event-text">西安四天交流團</div></div>
+                <div class="day-cell"><div class="date-num">21</div><div class="event-text">西安四天交流團</div></div>
+                
+                <div class="day-cell"><div class="date-num">22</div><div class="event-text">西安四天交流團</div></div>
+                <div class="day-cell"><div class="date-num">23</div><div class="event-text">持分者及APASO問卷調查</div></div>
+                <div class="day-cell"><div class="date-num">24</div><div class="event-text">持分者及APASO問卷調查</div></div>
+                <div class="day-cell"><div class="date-num">25</div><div class="event-text">持分者及APASO問卷調查</div></div>
+                <div class="day-cell"><div class="date-num">26</div><div class="event-text">持分者及APASO問卷調查</div></div>
+                <div class="day-cell"><div class="date-num">27</div><div class="event-text">小五家長會<br>問卷調查</div></div>
+                <div class="day-cell"><div class="date-num">28</div></div>
+                
+                <div class="day-cell"><div class="date-num">29</div></div>
+                <div class="day-cell"><div class="date-num">30</div><div class="event-text">復活節福音周</div></div>
+                <div class="day-cell"><div class="date-num">31</div><div class="event-text">復活節福音周<br>APASO問卷</div></div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+            </div>
+        </div>
+
+        <div id="m4" class="month-container">
+            <div class="month-title">📅 4月</div>
+            <div class="calendar-grid">
+                <div class="day-header">日</div><div class="day-header">一</div><div class="day-header">二</div><div class="day-header">三</div><div class="day-header">四</div><div class="day-header">五</div><div class="day-header">六</div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+                <div class="day-cell half-day"><div class="date-num">1</div><div class="event-text">復活節崇拜<br>(半天)</div></div>
+                <div class="day-cell"><div class="date-num">2</div><div class="event-text">領自行分配正取生名單</div></div>
+                <div class="day-cell holiday"><div class="date-num">3</div><div class="event-text">復活節假期</div></div>
+                <div class="day-cell holiday"><div class="date-num">4</div><div class="event-text">復活節假期</div></div>
+                
+                <div class="day-cell holiday"><div class="date-num">5</div><div class="event-text">清明節</div></div>
+                <div class="day-cell holiday"><div class="date-num">6</div><div class="event-text">復活節假期</div></div>
+                <div class="day-cell holiday"><div class="date-num">7</div><div class="event-text">復活節假期</div></div>
+                <div class="day-cell holiday"><div class="date-num">8</div><div class="event-text">復活節假期</div></div>
+                <div class="day-cell holiday"><div class="date-num">9</div><div class="event-text">領統一派位選校表及文件</div></div>
+                <div class="day-cell holiday"><div class="date-num">10</div><div class="event-text">復活節假期</div></div>
+                <div class="day-cell holiday"><div class="date-num">11</div><div class="event-text">復活節假期</div></div>
+                
+                <div class="day-cell"><div class="date-num">12</div></div>
+                <div class="day-cell"><div class="date-num">13</div></div>
+                <div class="day-cell"><div class="date-num">14</div></div>
+                <div class="day-cell"><div class="date-num">15</div><div class="event-text">小六統一選校家長會</div></div>
+                <div class="day-cell"><div class="date-num">16</div><div class="event-text">小四生涯規劃教育營</div></div>
+                <div class="day-cell"><div class="date-num">17</div><div class="event-text">小四生涯規劃教育營</div></div>
+                <div class="day-cell"><div class="date-num">18</div></div>
+                
+                <div class="day-cell"><div class="date-num">19</div></div>
+                <div class="day-cell"><div class="date-num">20</div></div>
+                <div class="day-cell"><div class="date-num">21</div></div>
+                <div class="day-cell"><div class="date-num">22</div></div>
+                <div class="day-cell"><div class="date-num">23</div></div>
+                <div class="day-cell"><div class="date-num">24</div></div>
+                <div class="day-cell"><div class="date-num">25</div></div>
+                
+                <div class="day-cell"><div class="date-num">26</div></div>
+                <div class="day-cell"><div class="date-num">27</div></div>
+                <div class="day-cell"><div class="date-num">28</div><div class="event-text">遞交小六第三次呈分試成績</div></div>
+                <div class="day-cell"><div class="date-num">29</div><div class="event-text">英語遊學團</div></div>
+                <div class="day-cell"><div class="date-num">30</div><div class="event-text">小四成長禮<br>英語遊學團</div></div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div>
+            </div>
+        </div>
+
+        <div id="m5" class="month-container">
+            <div class="month-title">📅 5月</div>
+            <div class="calendar-grid">
+                <div class="day-header">日</div><div class="day-header">一</div><div class="day-header">二</div><div class="day-header">三</div><div class="day-header">四</div><div class="day-header">五</div><div class="day-header">六</div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+                <div class="day-cell holiday"><div class="date-num">1</div><div class="event-text">勞動節<br>聖腓力堂堂慶</div></div>
+                <div class="day-cell"><div class="date-num">2</div></div>
+                
+                <div class="day-cell"><div class="date-num">3</div></div>
+                <div class="day-cell"><div class="date-num">4</div></div>
+                <div class="day-cell"><div class="date-num">5</div></div>
+                <div class="day-cell"><div class="date-num">6</div><div class="event-text">小三說話系統評估</div></div>
+                <div class="day-cell"><div class="date-num">7</div><div class="event-text">遞交升中選校表<br>說話評估</div></div>
+                <div class="day-cell"><div class="date-num">8</div></div>
+                <div class="day-cell"><div class="date-num">9</div></div>
+                
+                <div class="day-cell"><div class="date-num">10</div></div>
+                <div class="day-cell"><div class="date-num">11</div></div>
+                <div class="day-cell"><div class="date-num">12</div></div>
+                <div class="day-cell"><div class="date-num">13</div><div class="event-text">小六說話系統評估</div></div>
+                <div class="day-cell"><div class="date-num">14</div><div class="event-text">小六說話系統評估</div></div>
+                <div class="day-cell holiday"><div class="date-num">15</div><div class="event-text">聯校教師進修日<br>(停課)</div></div>
+                <div class="day-cell"><div class="date-num">16</div></div>
+                
+                <div class="day-cell"><div class="date-num">17</div></div>
+                <div class="day-cell"><div class="date-num">18</div></div>
+                <div class="day-cell"><div class="date-num">19</div><div class="event-text">注射疫苗<br>(P.1, P.5, P.6)</div></div>
+                <div class="day-cell"><div class="date-num">20</div></div>
+                <div class="day-cell"><div class="date-num">21</div></div>
+                <div class="day-cell"><div class="date-num">22</div><div class="event-text">核對呈分試成績及選校選擇</div></div>
+                <div class="day-cell"><div class="date-num">23</div></div>
+                
+                <div class="day-cell holiday"><div class="date-num">24</div><div class="event-text">佛誕</div></div>
+                <div class="day-cell holiday"><div class="date-num">25</div><div class="event-text">佛誕翌日</div></div>
+                <div class="day-cell"><div class="date-num">26</div></div>
+                <div class="day-cell"><div class="date-num">27</div><div class="event-text">小六生活成長教育營</div></div>
+                <div class="day-cell"><div class="date-num">28</div><div class="event-text">小六生活成長教育營</div></div>
+                <div class="day-cell"><div class="date-num">29</div><div class="event-text">小六生活成長教育營</div></div>
+                <div class="day-cell"><div class="date-num">30</div></div>
+                
+                <div class="day-cell"><div class="date-num">31</div></div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+            </div>
+        </div>
+
+        <div id="m6" class="month-container">
+            <div class="month-title">📅 6月</div>
+            <div class="calendar-grid">
+                <div class="day-header">日</div><div class="day-header">一</div><div class="day-header">二</div><div class="day-header">三</div><div class="day-header">四</div><div class="day-header">五</div><div class="day-header">六</div>
+                <div class="day-cell empty"></div>
+                <div class="day-cell"><div class="date-num">1</div></div>
+                <div class="day-cell"><div class="date-num">2</div></div>
+                <div class="day-cell"><div class="date-num">3</div></div>
+                <div class="day-cell"><div class="date-num">4</div><div class="event-text">小一至小五下學期考試</div></div>
+                <div class="day-cell"><div class="date-num">5</div><div class="event-text">小一至小五下學期考試</div></div>
+                <div class="day-cell"><div class="date-num">6</div></div>
+                
+                <div class="day-cell"><div class="date-num">7</div></div>
+                <div class="day-cell"><div class="date-num">8</div><div class="event-text">小一至小五下學期考試</div></div>
+                <div class="day-cell"><div class="date-num">9</div><div class="event-text">小一至小五下學期考試</div></div>
+                <div class="day-cell holiday"><div class="date-num">10</div><div class="event-text">教師發展日<br>(停課)</div></div>
+                <div class="day-cell"><div class="date-num">11</div></div>
+                <div class="day-cell"><div class="date-num">12</div></div>
+                <div class="day-cell"><div class="date-num">13</div></div>
+                
+                <div class="day-cell"><div class="date-num">14</div></div>
+                <div class="day-cell half-day"><div class="date-num">15</div><div class="event-text">P.3/P.6 中英數系統評估</div></div>
+                <div class="day-cell half-day"><div class="date-num">16</div><div class="event-text">P.3/P.6 中英數系統評估</div></div>
+                <div class="day-cell half-day"><div class="date-num">17</div><div class="event-text">開始半天上課</div></div>
+                <div class="day-cell half-day"><div class="date-num">18</div><div class="event-text">半天上課</div></div>
+                <div class="day-cell holiday"><div class="date-num">19</div><div class="event-text">端午節</div></div>
+                <div class="day-cell"><div class="date-num">20</div><div class="event-text">小一家長講座(上午)及買書</div></div>
+                
+                <div class="day-cell"><div class="date-num">21</div></div>
+                <div class="day-cell half-day"><div class="date-num">22</div><div class="event-text">半天上課</div></div>
+                <div class="day-cell half-day"><div class="date-num">23</div><div class="event-text">半天上課</div></div>
+                <div class="day-cell half-day"><div class="date-num">24</div><div class="event-text">半天上課</div></div>
+                <div class="day-cell half-day"><div class="date-num">25</div><div class="event-text">半天上課</div></div>
+                <div class="day-cell holiday"><div class="date-num">26</div><div class="event-text">畢業典禮綵排<br>(P.1-5停課)</div></div>
+                <div class="day-cell"><div class="date-num">27</div><div class="event-text">畢業典禮</div></div>
+                
+                <div class="day-cell"><div class="date-num">28</div></div>
+                <div class="day-cell half-day"><div class="date-num">29</div><div class="event-text">試後活動開始</div></div>
+                <div class="day-cell half-day"><div class="date-num">30</div><div class="event-text">小六畢業崇拜</div></div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+            </div>
+        </div>
+
+        <div id="m7" class="month-container">
+            <div class="month-title">📅 7月</div>
+            <div class="calendar-grid">
+                <div class="day-header">日</div><div class="day-header">一</div><div class="day-header">二</div><div class="day-header">三</div><div class="day-header">四</div><div class="day-header">五</div><div class="day-header">六</div>
+                <div class="day-cell empty"></div><div class="day-cell empty"></div><div class="day-cell empty"></div>
+                <div class="day-cell holiday"><div class="date-num">1</div><div class="event-text">特區成立紀念日</div></div>
+                <div class="day-cell"><div class="date-num">2</div></div>
+                <div class="day-cell"><div class="date-num">3</div></div>
+                <div class="day-cell"><div class="date-num">4</div><div class="event-text">夏瑞芸借場作畢業典禮</div></div>
+                
+                <div class="day-cell"><div class="date-num">5</div></div>
+                <div class="day-cell"><div class="date-num">6</div><div class="event-text">領升中派位結果/遞交P.5呈分</div></div>
+                <div class="day-cell"><div class="date-num">7</div><div class="event-text">公佈學位分配結果/學科成果展</div></div>
+                <div class="day-cell"><div class="date-num">8</div><div class="event-text">小一親子感恩祝福禮</div></div>
+                <div class="day-cell"><div class="date-num">9</div><div class="event-text">中學註冊</div></div>
+                <div class="day-cell holiday"><div class="date-num">10</div><div class="event-text">學習成果匯演綵排(停課一天)</div></div>
+                <div class="day-cell"><div class="date-num">11</div><div class="event-text">學習成果匯演(下午)</div></div>
+                
+                <div class="day-cell"><div class="date-num">12</div></div>
+                <div class="day-cell"><div class="date-num">13</div><div class="event-text">下學期結業頒獎禮</div></div>
+                <div class="day-cell"><div class="date-num">14</div><div class="event-text">P.1-5家長日/中一入學前測驗</div></div>
+                <div class="day-cell holiday"><div class="date-num">15</div><div class="event-text">暑假開始</div></div>
+                <div class="day-cell holiday"><div class="date-num">16</div><div class="event-text">暑假</div></div>
+                <div class="day-cell holiday"><div class="date-num">17</div><div class="event-text">暑假</div></div>
+                <div class="day-cell holiday"><div class="date-num">18</div><div class="event-text">暑假</div></div>
+                
+                <div class="day-cell holiday"><div class="date-num">19</div></div><div class="day-cell holiday"><div class="date-num">20</div></div><div class="day-cell holiday"><div class="date-num">21</div></div><div class="day-cell holiday"><div class="date-num">22</div></div><div class="day-cell holiday"><div class="date-num">23</div></div><div class="day-cell holiday"><div class="date-num">24</div></div><div class="day-cell holiday"><div class="date-num">25</div></div>
+                <div class="day-cell holiday"><div class="date-num">26</div></div><div class="day-cell holiday"><div class="date-num">27</div></div><div class="day-cell holiday"><div class="date-num">28</div></div><div class="day-cell holiday"><div class="date-num">29</div></div><div class="day-cell holiday"><div class="date-num">30</div></div><div class="day-cell holiday"><div class="date-num">31</div></div><div class="day-cell empty"></div>
+            </div>
+            <div style="text-align:center; font-size:0.75rem; color:#888; margin-top:10px;">(7月15日起至8月底均為暑假)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 切換月份功能
+    function switchTab(month, btn) {
+        document.querySelectorAll('.month-container').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('m' + month).classList.add('active');
+        btn.classList.add('active');
+        document.querySelector('.content-area').scrollTop = 0; // 切換時自動回到頂部
+    }
+
+    // 處理自訂記事存取功能 (Local Storage)
+    function loadEvents() {
+        document.querySelectorAll('.day-cell:not(.empty)').forEach(cell => {
+            let monthId = cell.closest('.month-container').id;
+            let dayNum = cell.querySelector('.date-num').innerText;
+            let storageKey = 'school_event_' + monthId + '_' + dayNum;
+            
+            // 如果原本已經有自訂記事的標籤，先清掉避免重複
+            let existingCustom = cell.querySelector('.custom-event');
+            if (existingCustom) existingCustom.remove();
+
+            // 從瀏覽器讀取儲存的文字
+            let savedText = localStorage.getItem(storageKey);
+            if (savedText) {
+                let div = document.createElement('div');
+                div.className = 'custom-event';
+                div.innerText = savedText;
+                cell.appendChild(div);
+            }
+
+            // 設定點擊格子新增/編輯功能
+            cell.onclick = function() {
+                let currentText = localStorage.getItem(storageKey) || "";
+                let newText = prompt(monthId.replace('m','') + "月" + dayNum + "日 - 請輸入你的個人記事：\n(如果想刪除，請清空文字後按確定)", currentText);
+                
+                if (newText !== null) {
+                    if (newText.trim() === "") {
+                        localStorage.removeItem(storageKey); // 刪除
+                    } else {
+                        localStorage.setItem(storageKey, newText.trim()); // 儲存
+                    }
+                    loadEvents(); // 重新整理畫面
+                }
+            };
+        });
+    }
+
+    // 網頁載入時立刻執行讀取
+    loadEvents();
+</script>
+</body>
+</html>
